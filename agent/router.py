@@ -55,7 +55,25 @@ def route(question):
     if not question or not question.strip():
         return "doc"
 
-    llm_response = ask_llm(build_route_prompt(question))
+    question_lower = question.lower()
+
+    doc_keywords = (
+        "pdf",
+        "belge",
+        "doküman",
+        "dokuman",
+        "dosyada",
+        "dosyaya göre",
+    )
+
+    if any(keyword in question_lower for keyword in doc_keywords):
+        return "doc"
+
+    llm_response = ask_llm(
+        build_route_prompt(question),
+        temperature=0,
+        max_tokens=10,
+    )
 
     match = re.search(r"\b(db|doc|web)\b", llm_response.lower())
     return match.group(1) if match else "doc"
