@@ -1,6 +1,7 @@
 
 """Flask web interface for document, database and web Q&A."""
 
+import os
 from pathlib import Path
 
 from flask import Flask, redirect, render_template, request, session, url_for
@@ -278,4 +279,5 @@ def admin():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    # Debug mode only when FLASK_DEBUG=1 is set (never on by default)
+    app.run(debug=os.environ.get("FLASK_DEBUG") == "1")
