@@ -1,6 +1,8 @@
 
 # PDF AI Query – Standards Project
 
+[![CI](https://github.com/MelisaZS/CourseWork/actions/workflows/ci.yml/badge.svg)](https://github.com/MelisaZS/CourseWork/actions/workflows/ci.yml)
+
 Term project for **Software Development with Standards** (İstanbul Kültür University, Fall 2026).
 
 A locally running, AI-assisted question answering system. Users can ask questions about their PDF documents, a company database and the web. A decision (router) agent picks the right source. The project is developed and evaluated against the **ISO/IEC 25010** software quality model, with a security layer for personal and commercial data.
@@ -70,6 +72,23 @@ templates/  # web interface
 data/pdfs/  # PDF documents
 docs/       # weekly reports
 tests/      # unit tests
+```
+
+## Continuous Integration
+
+Every push to `main` and every pull request runs [GitHub Actions](.github/workflows/ci.yml) on Python 3.10 and 3.12:
+
+| Step | Tool | Fails the build when |
+|---|---|---|
+| Lint | `ruff check .` | any style or error rule is violated |
+| Unit tests | `pytest` | any test fails (LLM and web search are mocked) |
+| Security scan | `bandit -r . -x ./tests -ll` | a medium or high severity issue is found |
+| Dependency audit | `pip-audit -r requirements.txt` | a dependency has a known vulnerability |
+
+Run the same checks locally before pushing:
+
+```bash
+ruff check . && pytest -q && bandit -r . -x ./tests -ll && pip-audit -r requirements.txt
 ```
 
 ## Quality Standard

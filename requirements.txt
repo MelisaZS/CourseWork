@@ -5,7 +5,7 @@ numpy>=1.26
 pypdf>=4.0
 requests>=2.31
 ddgs>=9.0
-faker>=24.0
+faker==40.54.0  # pinned: seed.py must create the same data on every machine
 pytest>=8.0
 ruff>=0.4
 bcrypt>=4.0
