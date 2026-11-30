@@ -48,4 +48,5 @@ jobs:
         run: bandit -r . -x ./tests -ll
 
       - name: Dependency vulnerability audit (pip-audit)
+        if: matrix.python-version == '3.12'
         run: pip-audit -r requirements.txt
