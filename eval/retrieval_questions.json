@@ -1,0 +1,124 @@
+[
+  {
+    "id": 1,
+    "question": "Transformer mimarisi hangi yıl geliştirildi?",
+    "source": "example.pdf",
+    "expected_page": 10
+  },
+  {
+    "id": 2,
+    "question": "LSTM ve GRU modellerinin klasik RNN'lere göre avantajları nelerdir?",
+    "source": "example.pdf",
+    "expected_page": 9
+  },
+  {
+    "id": 3,
+    "question": "BERT modeli hangi amaçlarla kullanılır?",
+    "source": "example.pdf",
+    "expected_page": 10
+  },
+  {
+    "id": 4,
+    "question": "Düşünce Ağacı yani Tree-of-Thought yöntemi nasıl çalışır?",
+    "source": "example.pdf",
+    "expected_page": 22
+  },
+  {
+    "id": 5,
+    "question": "Rol tabanlı istemleme için hangi örnekler verilmektedir?",
+    "source": "example.pdf",
+    "expected_page": 32
+  },
+  {
+    "id": 6,
+    "question": "Büyük dil modellerinin temel zayıf yönleri nelerdir?",
+    "source": "example.pdf",
+    "expected_page": 17
+  },
+  {
+    "id": 7,
+    "question": "Instruction tuning modelin performansını nasıl etkiler?",
+    "source": "example.pdf",
+    "expected_page": 15
+  },
+  {
+    "id": 8,
+    "question": "Hafıza destekli istemleme nedir?",
+    "source": "example.pdf",
+    "expected_page": 34
+  },
+  {
+    "id": 9,
+    "question": "Chain-of-Thought istemleme yaklaşımının faydaları nelerdir?",
+    "source": "example.pdf",
+    "expected_page": 21
+  },
+  {
+    "id": 10,
+    "question": "Belirsizlik azaltıcı istemleme nasıl uygulanır?",
+    "source": "example.pdf",
+    "expected_page": 35
+  },
+  {
+    "id": 11,
+    "question": "Self-attention mekanizmasının Transformer içindeki görevi nedir?",
+    "source": "example.pdf",
+    "expected_page": 10
+  },
+  {
+    "id": 12,
+    "question": "Transformer encoder ve decoder bileşenleri nasıl çalışır?",
+    "source": "example.pdf",
+    "expected_page": 10
+  },
+  {
+    "id": 13,
+    "question": "Prompt engineering kavramı nasıl açıklanmaktadır?",
+    "source": "example.pdf",
+    "expected_page": 18
+  },
+  {
+    "id": 14,
+    "question": "Zero-shot ve few-shot prompting arasındaki fark nedir?",
+    "source": "example.pdf",
+    "expected_page": 18
+  },
+  
+  {
+  "id": 15,
+  "question": "Tokenizasyon nedir ve ne işe yarar?",
+  "source": "example.pdf",
+  "expected_page": 19
+  },
+  {
+  "id": 16,
+  "question": "Büyük dil modellerinde yanlılık ve gizlilik sorunları nelerdir?",
+  "source": "example.pdf",
+  "expected_page": 17
+  },
+  {
+  "id": 17,
+  "question": "Program-of-Thought (PoT) yöntemi nasıl çalışır?",
+  "source": "example.pdf",
+  "expected_page": 23
+  },
+
+  {
+    "id": 18,
+    "question": "Büyük dil modellerinin değerlendirilmesinde hangi yöntemler kullanılır?",
+    "source": "example.pdf",
+    "expected_page": 13
+  },
+  {
+    "id": 19,
+    "question": "Düşünce zinciri istemleme yöntemi hangi aşamalardan oluşur?",
+    "source": "example.pdf",
+    "expected_page": 29
+  },
+  {
+    "id": 20,
+    "question": "İstem oluştururken bağlam bilgisinin önemi nedir?",
+    "source": "example.pdf",
+    "expected_page": 20
+  }
+]
