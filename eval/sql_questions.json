@@ -1,0 +1,78 @@
+
+[
+  {
+    "id": 1,
+    "question": "Toplam kaç müşterimiz var?",
+    "reference_sql": "SELECT COUNT(*) FROM customers"
+  },
+  {
+    "id": 2,
+    "question": "Toplam kaç tedarikçimiz var?",
+    "reference_sql": "SELECT COUNT(*) FROM suppliers"
+  },
+  {
+    "id": 3,
+    "question": "Veritabanında kaç ürün bulunuyor?",
+    "reference_sql": "SELECT COUNT(*) FROM products"
+  },
+  {
+    "id": 4,
+    "question": "Toplam kaç sipariş verilmiş?",
+    "reference_sql": "SELECT COUNT(*) FROM orders"
+  },
+  {
+    "id": 5,
+    "question": "Elektronik kategorisinde kaç ürün var?",
+    "reference_sql": "SELECT COUNT(*) FROM products WHERE category = 'Elektronik'"
+  },
+  {
+    "id": 6,
+    "question": "Ürünlerin ortalama fiyatı kaç TL?",
+    "reference_sql": "SELECT ROUND(AVG(price), 2) FROM products"
+  },
+  {
+    "id": 7,
+    "question": "İstanbul'da yaşayan kaç müşterimiz var?",
+    "reference_sql": "SELECT COUNT(*) FROM customers WHERE city = 'İstanbul'"
+  },
+  {
+    "id": 8,
+    "question": "Kaç sipariş iptal edilmiş?",
+    "reference_sql": "SELECT COUNT(*) FROM orders WHERE status = 'cancelled'"
+  },
+  {
+    "id": 9,
+    "question": "Kaç sipariş teslim edilmiş?",
+    "reference_sql": "SELECT COUNT(*) FROM orders WHERE status = 'delivered'"
+  },
+  {
+    "id": 10,
+    "question": "Müşterilerimiz kaç farklı şehirde yaşıyor?",
+    "reference_sql": "SELECT COUNT(DISTINCT city) FROM customers"
+  },
+  {
+    "id": 11,
+    "question": "En pahalı 5 ürünün adı ve fiyatı nedir?",
+    "reference_sql": "SELECT name, price FROM products ORDER BY price DESC, id ASC LIMIT 5"
+  },
+  {
+    "id": 12,
+    "question": "Stoku en az olan 5 ürün hangisi?",
+    "reference_sql": "SELECT name, stock FROM products ORDER BY stock ASC, id ASC LIMIT 5"
+  },
+  {
+    "id": 13,
+    "question": "En fazla ürün sağlayan 5 tedarikçi hangisi?",
+    "reference_sql": "SELECT s.name, COUNT(p.id) AS n FROM suppliers s LEFT JOIN products p ON p.supplier_id = s.id GROUP BY s.id ORDER BY n DESC, s.id ASC LIMIT 5"
+  },
+  {
+    "id": 14,
+    "question": "Teslim edilen siparişlerin toplam tutarı kaç TL?",
+    "reference_sql": "SELECT ROUND(COALESCE(SUM(total_price), 0), 2) FROM orders WHERE status = 'delivered'"
+  },
+  {
+    "id": 15,
+    "question": "Hiç sipariş vermemiş kaç müşteri var?",
+    "reference_sql": "SELECT COUNT(*) FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id)"
+  }
+]
