@@ -1,0 +1,939 @@
+{
+  "generated_at": "2026-12-04T00:01:52+03:00",
+  "recall_at_3": {
+    "correct": 12,
+    "total": 20,
+    "accuracy": 60.0,
+    "rate": 0.6,
+    "details": [
+      {
+        "id": 1,
+        "question": "Transformer mimarisi hangi yıl geliştirildi?",
+        "source": "example.pdf",
+        "expected_page": 10,
+        "hit": true,
+        "rank": 1,
+        "retrieved": [
+          {
+            "source": "example.pdf",
+            "page": 10,
+            "score": 0.6759
+          },
+          {
+            "source": "example.pdf",
+            "page": 2,
+            "score": 0.4912
+          },
+          {
+            "source": "example.pdf",
+            "page": 8,
+            "score": 0.2699
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "question": "LSTM ve GRU modellerinin klasik RNN'lere göre avantajları nelerdir?",
+        "source": "example.pdf",
+        "expected_page": 9,
+        "hit": true,
+        "rank": 1,
+        "retrieved": [
+          {
+            "source": "example.pdf",
+            "page": 9,
+            "score": 0.7498
+          },
+          {
+            "source": "example.pdf",
+            "page": 11,
+            "score": 0.5531
+          },
+          {
+            "source": "example.pdf",
+            "page": 8,
+            "score": 0.5236
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "question": "BERT modeli hangi amaçlarla kullanılır?",
+        "source": "example.pdf",
+        "expected_page": 10,
+        "hit": false,
+        "rank": null,
+        "retrieved": [
+          {
+            "source": "example.pdf",
+            "page": 11,
+            "score": 0.6006
+          },
+          {
+            "source": "example.pdf",
+            "page": 31,
+            "score": 0.5391
+          },
+          {
+            "source": "example.pdf",
+            "page": 29,
+            "score": 0.5292
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "question": "Düşünce Ağacı yani Tree-of-Thought yöntemi nasıl çalışır?",
+        "source": "example.pdf",
+        "expected_page": 22,
+        "hit": true,
+        "rank": 2,
+        "retrieved": [
+          {
+            "source": "example.pdf",
+            "page": 23,
+            "score": 0.7199
+          },
+          {
+            "source": "example.pdf",
+            "page": 22,
+            "score": 0.6607
+          },
+          {
+            "source": "example.pdf",
+            "page": 22,
+            "score": 0.6403
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "question": "Rol tabanlı istemleme için hangi örnekler verilmektedir?",
+        "source": "example.pdf",
+        "expected_page": 32,
+        "hit": true,
+        "rank": 2,
+        "retrieved": [
+          {
+            "source": "example.pdf",
+            "page": 26,
+            "score": 0.5643
+          },
+          {
+            "source": "example.pdf",
+            "page": 32,
+            "score": 0.5396
+          },
+          {
+            "source": "example.pdf",
+            "page": 35,
+            "score": 0.4899
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "question": "Büyük dil modellerinin temel zayıf yönleri nelerdir?",
+        "source": "example.pdf",
+        "expected_page": 17,
+        "hit": true,
+        "rank": 1,
+        "retrieved": [
+          {
+            "source": "example.pdf",
+            "page": 17,
+            "score": 0.7806
+          },
+          {
+            "source": "example.pdf",
+            "page": 6,
+            "score": 0.7671
+          },
+          {
+            "source": "example.pdf",
+            "page": 39,
+            "score": 0.7412
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "question": "Instruction tuning modelin performansını nasıl etkiler?",
+        "source": "example.pdf",
+        "expected_page": 15,
+        "hit": false,
+        "rank": null,
+        "retrieved": [
+          {
+            "source": "example.pdf",
+            "page": 6,
+            "score": 0.7224
+          },
+          {
+            "source": "example.pdf",
+            "page": 27,
+            "score": 0.6447
+          },
+          {
+            "source": "example.pdf",
+            "page": 21,
+            "score": 0.6139
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "question": "Hafıza destekli istemleme nedir?",
+        "source": "example.pdf",
+        "expected_page": 34,
+        "hit": true,
+        "rank": 1,
+        "retrieved": [
+          {
+            "source": "example.pdf",
+            "page": 34,
+            "score": 0.6696
+          },
+          {
+            "source": "example.pdf",
+            "page": 26,
+            "score": 0.4346
+          },
+          {
+            "source": "example.pdf",
+            "page": 35,
+            "score": 0.4309
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "question": "Chain-of-Thought istemleme yaklaşımının faydaları nelerdir?",
+        "source": "example.pdf",
+        "expected_page": 21,
+        "hit": false,
+        "rank": null,
+        "retrieved": [
+          {
+            "source": "example.pdf",
+            "page": 28,
+            "score": 0.4933
+          },
+          {
+            "source": "example.pdf",
+            "page": 32,
+            "score": 0.4868
+          },
+          {
+            "source": "example.pdf",
+            "page": 26,
+            "score": 0.4858
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "question": "Belirsizlik azaltıcı istemleme nasıl uygulanır?",
+        "source": "example.pdf",
+        "expected_page": 35,
+        "hit": true,
+        "rank": 1,
+        "retrieved": [
+          {
+            "source": "example.pdf",
+            "page": 35,
+            "score": 0.6518
+          },
+          {
+            "source": "example.pdf",
+            "page": 26,
+            "score": 0.5039
+          },
+          {
+            "source": "example.pdf",
+            "page": 28,
+            "score": 0.3963
+          }
+        ]
+      },
+      {
+        "id": 11,
+        "question": "Self-attention mekanizmasının Transformer içindeki görevi nedir?",
+        "source": "example.pdf",
+        "expected_page": 10,
+        "hit": true,
+        "rank": 2,
+        "retrieved": [
+          {
+            "source": "example.pdf",
+            "page": 2,
+            "score": 0.555
+          },
+          {
+            "source": "example.pdf",
+            "page": 10,
+            "score": 0.5464
+          },
+          {
+            "source": "example.pdf",
+            "page": 40,
+            "score": 0.3652
+          }
+        ]
+      },
+      {
+        "id": 12,
+        "question": "Transformer encoder ve decoder bileşenleri nasıl çalışır?",
+        "source": "example.pdf",
+        "expected_page": 10,
+        "hit": true,
+        "rank": 2,
+        "retrieved": [
+          {
+            "source": "example.pdf",
+            "page": 2,
+            "score": 0.676
+          },
+          {
+            "source": "example.pdf",
+            "page": 10,
+            "score": 0.563
+          },
+          {
+            "source": "example.pdf",
+            "page": 19,
+            "score": 0.3315
+          }
+        ]
+      },
+      {
+        "id": 13,
+        "question": "Prompt engineering kavramı nasıl açıklanmaktadır?",
+        "source": "example.pdf",
+        "expected_page": 18,
+        "hit": false,
+        "rank": null,
+        "retrieved": [
+          {
+            "source": "example.pdf",
+            "page": 6,
+            "score": 0.5685
+          },
+          {
+            "source": "example.pdf",
+            "page": 37,
+            "score": 0.5438
+          },
+          {
+            "source": "example.pdf",
+            "page": 27,
+            "score": 0.5237
+          }
+        ]
+      },
+      {
+        "id": 14,
+        "question": "Zero-shot ve few-shot prompting arasındaki fark nedir?",
+        "source": "example.pdf",
+        "expected_page": 18,
+        "hit": true,
+        "rank": 1,
+        "retrieved": [
+          {
+            "source": "example.pdf",
+            "page": 18,
+            "score": 0.4805
+          },
+          {
+            "source": "example.pdf",
+            "page": 27,
+            "score": 0.3444
+          },
+          {
+            "source": "example.pdf",
+            "page": 36,
+            "score": 0.3307
+          }
+        ]
+      },
+      {
+        "id": 15,
+        "question": "Tokenizasyon nedir ve ne işe yarar?",
+        "source": "example.pdf",
+        "expected_page": 19,
+        "hit": false,
+        "rank": null,
+        "retrieved": [
+          {
+            "source": "example.pdf",
+            "page": 32,
+            "score": 0.3656
+          },
+          {
+            "source": "example.pdf",
+            "page": 31,
+            "score": 0.3499
+          },
+          {
+            "source": "example.pdf",
+            "page": 36,
+            "score": 0.3111
+          }
+        ]
+      },
+      {
+        "id": 16,
+        "question": "Büyük dil modellerinde yanlılık ve gizlilik sorunları nelerdir?",
+        "source": "example.pdf",
+        "expected_page": 17,
+        "hit": false,
+        "rank": null,
+        "retrieved": [
+          {
+            "source": "example.pdf",
+            "page": 6,
+            "score": 0.6918
+          },
+          {
+            "source": "example.pdf",
+            "page": 39,
+            "score": 0.6507
+          },
+          {
+            "source": "example.pdf",
+            "page": 39,
+            "score": 0.6477
+          }
+        ]
+      },
+      {
+        "id": 17,
+        "question": "Program-of-Thought (PoT) yöntemi nasıl çalışır?",
+        "source": "example.pdf",
+        "expected_page": 23,
+        "hit": true,
+        "rank": 2,
+        "retrieved": [
+          {
+            "source": "example.pdf",
+            "page": 24,
+            "score": 0.6059
+          },
+          {
+            "source": "example.pdf",
+            "page": 23,
+            "score": 0.5897
+          },
+          {
+            "source": "example.pdf",
+            "page": 29,
+            "score": 0.4351
+          }
+        ]
+      },
+      {
+        "id": 18,
+        "question": "Büyük dil modellerinin değerlendirilmesinde hangi yöntemler kullanılır?",
+        "source": "example.pdf",
+        "expected_page": 13,
+        "hit": false,
+        "rank": null,
+        "retrieved": [
+          {
+            "source": "example.pdf",
+            "page": 39,
+            "score": 0.8285
+          },
+          {
+            "source": "example.pdf",
+            "page": 16,
+            "score": 0.8138
+          },
+          {
+            "source": "example.pdf",
+            "page": 6,
+            "score": 0.7988
+          }
+        ]
+      },
+      {
+        "id": 19,
+        "question": "Düşünce zinciri istemleme yöntemi hangi aşamalardan oluşur?",
+        "source": "example.pdf",
+        "expected_page": 29,
+        "hit": true,
+        "rank": 3,
+        "retrieved": [
+          {
+            "source": "example.pdf",
+            "page": 31,
+            "score": 0.6889
+          },
+          {
+            "source": "example.pdf",
+            "page": 22,
+            "score": 0.6545
+          },
+          {
+            "source": "example.pdf",
+            "page": 29,
+            "score": 0.6402
+          }
+        ]
+      },
+      {
+        "id": 20,
+        "question": "İstem oluştururken bağlam bilgisinin önemi nedir?",
+        "source": "example.pdf",
+        "expected_page": 20,
+        "hit": false,
+        "rank": null,
+        "retrieved": [
+          {
+            "source": "example.pdf",
+            "page": 26,
+            "score": 0.5469
+          },
+          {
+            "source": "example.pdf",
+            "page": 10,
+            "score": 0.4877
+          },
+          {
+            "source": "example.pdf",
+            "page": 37,
+            "score": 0.4701
+          }
+        ]
+      }
+    ]
+  },
+  "sql_accuracy": {
+    "correct": 13,
+    "total": 15,
+    "accuracy": 86.67,
+    "rate": 0.8667,
+    "details": [
+      {
+        "id": 1,
+        "question": "Toplam kaç müşterimiz var?",
+        "reference_sql": "SELECT COUNT(*) FROM customers",
+        "generated_sql": "SELECT COUNT(*) AS customer_count FROM customers LIMIT 100;",
+        "expected_rows": [
+          [
+            200
+          ]
+        ],
+        "actual_rows": [
+          [
+            200
+          ]
+        ],
+        "correct": true,
+        "error": null
+      },
+      {
+        "id": 2,
+        "question": "Toplam kaç tedarikçimiz var?",
+        "reference_sql": "SELECT COUNT(*) FROM suppliers",
+        "generated_sql": "SELECT COUNT(*) AS supplier_count FROM suppliers LIMIT 100;",
+        "expected_rows": [
+          [
+            20
+          ]
+        ],
+        "actual_rows": [
+          [
+            20
+          ]
+        ],
+        "correct": true,
+        "error": null
+      },
+      {
+        "id": 3,
+        "question": "Veritabanında kaç ürün bulunuyor?",
+        "reference_sql": "SELECT COUNT(*) FROM products",
+        "generated_sql": "SELECT COUNT(*) AS product_count FROM products LIMIT 100;",
+        "expected_rows": [
+          [
+            50
+          ]
+        ],
+        "actual_rows": [
+          [
+            50
+          ]
+        ],
+        "correct": true,
+        "error": null
+      },
+      {
+        "id": 4,
+        "question": "Toplam kaç sipariş verilmiş?",
+        "reference_sql": "SELECT COUNT(*) FROM orders",
+        "generated_sql": "SELECT COUNT(*) AS customer_count FROM customers LIMIT 100;",
+        "expected_rows": [
+          [
+            400
+          ]
+        ],
+        "actual_rows": [
+          [
+            200
+          ]
+        ],
+        "correct": false,
+        "error": "Sonuç: 200"
+      },
+      {
+        "id": 5,
+        "question": "Elektronik kategorisinde kaç ürün var?",
+        "reference_sql": "SELECT COUNT(*) FROM products WHERE category = 'Elektronik'",
+        "generated_sql": "SELECT COUNT(*) AS electronic_product_count FROM products WHERE category = 'Elektronik' LIMIT 100;",
+        "expected_rows": [
+          [
+            10
+          ]
+        ],
+        "actual_rows": [
+          [
+            10
+          ]
+        ],
+        "correct": true,
+        "error": null
+      },
+      {
+        "id": 6,
+        "question": "Ürünlerin ortalama fiyatı kaç TL?",
+        "reference_sql": "SELECT ROUND(AVG(price), 2) FROM products",
+        "generated_sql": "SELECT ROUND(AVG(price), 2) AS average_price FROM products LIMIT 100;",
+        "expected_rows": [
+          [
+            3732.9
+          ]
+        ],
+        "actual_rows": [
+          [
+            3732.9
+          ]
+        ],
+        "correct": true,
+        "error": null
+      },
+      {
+        "id": 7,
+        "question": "İstanbul'da yaşayan kaç müşterimiz var?",
+        "reference_sql": "SELECT COUNT(*) FROM customers WHERE city = 'İstanbul'",
+        "generated_sql": "SELECT COUNT(*) AS customer_count\nFROM customers\nWHERE city = 'İstanbul' LIMIT 100;",
+        "expected_rows": [
+          [
+            50
+          ]
+        ],
+        "actual_rows": [
+          [
+            50
+          ]
+        ],
+        "correct": true,
+        "error": null
+      },
+      {
+        "id": 8,
+        "question": "Kaç sipariş iptal edilmiş?",
+        "reference_sql": "SELECT COUNT(*) FROM orders WHERE status = 'cancelled'",
+        "generated_sql": "SELECT COUNT(*) AS cancelled_orders FROM orders WHERE status = 'cancelled' LIMIT 100;",
+        "expected_rows": [
+          [
+            38
+          ]
+        ],
+        "actual_rows": [
+          [
+            38
+          ]
+        ],
+        "correct": true,
+        "error": null
+      },
+      {
+        "id": 9,
+        "question": "Kaç sipariş teslim edilmiş?",
+        "reference_sql": "SELECT COUNT(*) FROM orders WHERE status = 'delivered'",
+        "generated_sql": "SELECT COUNT(*) AS delivery_count \nFROM orders \nWHERE status = 'delivered' LIMIT 100;",
+        "expected_rows": [
+          [
+            244
+          ]
+        ],
+        "actual_rows": [
+          [
+            244
+          ]
+        ],
+        "correct": true,
+        "error": null
+      },
+      {
+        "id": 10,
+        "question": "Müşterilerimiz kaç farklı şehirde yaşıyor?",
+        "reference_sql": "SELECT COUNT(DISTINCT city) FROM customers",
+        "generated_sql": "SELECT COUNT(DISTINCT city) AS city_count\nFROM customers LIMIT 100;",
+        "expected_rows": [
+          [
+            20
+          ]
+        ],
+        "actual_rows": [
+          [
+            20
+          ]
+        ],
+        "correct": true,
+        "error": null
+      },
+      {
+        "id": 11,
+        "question": "En pahalı 5 ürünün adı ve fiyatı nedir?",
+        "reference_sql": "SELECT name, price FROM products ORDER BY price DESC, id ASC LIMIT 5",
+        "generated_sql": "SELECT name, price FROM products ORDER BY price DESC LIMIT 5;",
+        "expected_rows": [
+          [
+            "Dizüstü Bilgisayar",
+            29429.9
+          ],
+          [
+            "Koşu Bandı",
+            26659.9
+          ],
+          [
+            "Tablet",
+            24009.9
+          ],
+          [
+            "Elektrikli Süpürge",
+            17539.9
+          ],
+          [
+            "27 İnç Monitör",
+            8769.9
+          ]
+        ],
+        "actual_rows": [
+          [
+            "Dizüstü Bilgisayar",
+            29429.9
+          ],
+          [
+            "Koşu Bandı",
+            26659.9
+          ],
+          [
+            "Tablet",
+            24009.9
+          ],
+          [
+            "Elektrikli Süpürge",
+            17539.9
+          ],
+          [
+            "27 İnç Monitör",
+            8769.9
+          ]
+        ],
+        "correct": true,
+        "error": null
+      },
+      {
+        "id": 12,
+        "question": "Stoku en az olan 5 ürün hangisi?",
+        "reference_sql": "SELECT name, stock FROM products ORDER BY stock ASC, id ASC LIMIT 5",
+        "generated_sql": "SELECT p.name, p.stock FROM products p ORDER BY p.stock ASC LIMIT 5;",
+        "expected_rows": [
+          [
+            "Tükenmez Kalem Seti",
+            2
+          ],
+          [
+            "Akıllı Saat",
+            9
+          ],
+          [
+            "Spor Ayakkabı",
+            13
+          ],
+          [
+            "A4 Fotokopi Kağıdı",
+            24
+          ],
+          [
+            "Yün Atkı",
+            41
+          ]
+        ],
+        "actual_rows": [
+          [
+            "Tükenmez Kalem Seti",
+            2
+          ],
+          [
+            "Akıllı Saat",
+            9
+          ],
+          [
+            "Spor Ayakkabı",
+            13
+          ],
+          [
+            "A4 Fotokopi Kağıdı",
+            24
+          ],
+          [
+            "Yün Atkı",
+            41
+          ]
+        ],
+        "correct": true,
+        "error": null
+      },
+      {
+        "id": 13,
+        "question": "En fazla ürün sağlayan 5 tedarikçi hangisi?",
+        "reference_sql": "SELECT s.name, COUNT(p.id) AS n FROM suppliers s LEFT JOIN products p ON p.supplier_id = s.id GROUP BY s.id ORDER BY n DESC, s.id ASC LIMIT 5",
+        "generated_sql": "SELECT s.name, COUNT(p.id) AS supplier_count \nFROM suppliers s \nJOIN products p ON s.id = p.supplier_id \nGROUP BY s.id \nORDER BY supplier_count DESC \nLIMIT 5;",
+        "expected_rows": [
+          [
+            "Zengin İthalat A.Ş.",
+            6
+          ],
+          [
+            "Yaman Toptan Satış Ltd. Şti.",
+            5
+          ],
+          [
+            "Yorulmaz Sanayi A.Ş.",
+            4
+          ],
+          [
+            "Hayrioğlu Lojistik Ltd. Şti.",
+            4
+          ],
+          [
+            "Ülker Sanayi Ltd. Şti.",
+            4
+          ]
+        ],
+        "actual_rows": [
+          [
+            "Zengin İthalat A.Ş.",
+            6
+          ],
+          [
+            "Yaman Toptan Satış Ltd. Şti.",
+            5
+          ],
+          [
+            "Yorulmaz Sanayi A.Ş.",
+            4
+          ],
+          [
+            "Hayrioğlu Lojistik Ltd. Şti.",
+            4
+          ],
+          [
+            "Ülker Sanayi Ltd. Şti.",
+            4
+          ]
+        ],
+        "correct": true,
+        "error": null
+      },
+      {
+        "id": 14,
+        "question": "Teslim edilen siparişlerin toplam tutarı kaç TL?",
+        "reference_sql": "SELECT ROUND(COALESCE(SUM(total_price), 0), 2) FROM orders WHERE status = 'delivered'",
+        "generated_sql": "SELECT COUNT(*) AS customer_count FROM customers LIMIT 100;",
+        "expected_rows": [
+          [
+            1549834.9
+          ]
+        ],
+        "actual_rows": [
+          [
+            200
+          ]
+        ],
+        "correct": false,
+        "error": "Sonuç: 200"
+      },
+      {
+        "id": 15,
+        "question": "Hiç sipariş vermemiş kaç müşteri var?",
+        "reference_sql": "SELECT COUNT(*) FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id)",
+        "generated_sql": "SELECT COUNT(*) AS customer_count FROM customers WHERE id NOT IN (SELECT customer_id FROM orders) LIMIT 100;",
+        "expected_rows": [
+          [
+            37
+          ]
+        ],
+        "actual_rows": [
+          [
+            37
+          ]
+        ],
+        "correct": true,
+        "error": null
+      }
+    ]
+  },
+  "router_accuracy": {
+    "model": "llama3.2",
+    "total": 30,
+    "correct": 29,
+    "accuracy": 96.7,
+    "per_route": {
+      "db": {
+        "total": 10,
+        "correct": 10,
+        "accuracy": 100.0
+      },
+      "doc": {
+        "total": 10,
+        "correct": 10,
+        "accuracy": 100.0
+      },
+      "web": {
+        "total": 10,
+        "correct": 9,
+        "accuracy": 90.0
+      }
+    },
+    "confusion": {
+      "db": {
+        "db": 10,
+        "doc": 0,
+        "web": 0
+      },
+      "doc": {
+        "db": 0,
+        "doc": 10,
+        "web": 0
+      },
+      "web": {
+        "db": 0,
+        "doc": 1,
+        "web": 9
+      }
+    },
+    "mistakes": [
+      {
+        "id": 24,
+        "question": "Python'un en son sürümü hangisi?",
+        "expected": "web",
+        "predicted": "doc"
+      }
+    ]
+  }
+}
