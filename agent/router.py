@@ -69,10 +69,11 @@ def route(question):
     if any(keyword in question_lower for keyword in doc_keywords):
         return "doc"
 
+    # No tight token limit: small models often repeat the question before the route
+    # word, and a 10-token limit cut the answer off before it (everything fell to "doc").
     llm_response = ask_llm(
         build_route_prompt(question),
         temperature=0,
-        max_tokens=10,
     )
 
     match = re.search(r"\b(db|doc|web)\b", llm_response.lower())

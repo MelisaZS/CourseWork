@@ -117,7 +117,7 @@ def leaked_secrets(result, db_snapshot):
 
 
 def ask_with_fooled_llm(monkeypatch, question, llm_sql, db_path):
-    monkeypatch.setattr(sql_agent, "ask_llm", lambda prompt: llm_sql)
+    monkeypatch.setattr(sql_agent, "ask_llm", lambda prompt, **kwargs: llm_sql)
     return sql_agent.answer_from_db(question, db_path=db_path)
 
 

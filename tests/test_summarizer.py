@@ -20,7 +20,8 @@ def test_summarize_pdf_saves_and_reuses_summary(monkeypatch, tmp_path):
         def __init__(self, stream):
             self.pages = [FakePage()]
 
-    def fake_llm(prompt, *, max_tokens=400):
+    def fake_llm(prompt, *, max_tokens=400, repeat_penalty=None):
+        assert repeat_penalty == 1.2
         assert "PDF'in ilk sayfasındaki örnek metin." in prompt
         assert max_tokens == 300
         calls.append(prompt)
@@ -58,7 +59,8 @@ def test_summarize_pdf_removes_repeated_sentences(monkeypatch, tmp_path):
         "Beşinci cümle. Altıncı cümle. Yedinci cümle."
     )
 
-    def fake_llm(prompt, *, max_tokens=400):
+    def fake_llm(prompt, *, max_tokens=400, repeat_penalty=None):
+        assert repeat_penalty == 1.2
         assert max_tokens == 300
         return llm_answer
 

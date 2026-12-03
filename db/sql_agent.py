@@ -115,7 +115,8 @@ def answer_from_db(question, db_path=None):
         return _result(NO_DB_MESSAGE)
 
     prompt = build_sql_prompt(question, get_schema_text(db_path))
-    llm_output = ask_llm(prompt)
+    # temperature=0: the same question must always produce the same SQL
+    llm_output = ask_llm(prompt, temperature=0)
     if llm_output == OLLAMA_ERROR:
         return _result(OLLAMA_ERROR)
 

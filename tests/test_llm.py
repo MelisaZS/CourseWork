@@ -20,7 +20,6 @@ def test_ask_llm_returns_answer(monkeypatch):
             "stream": False,
             "options": {
                 "num_predict": 400,
-                "repeat_penalty": 1.2,
             },
         }
         assert timeout == (5, 120)
@@ -54,8 +53,8 @@ def test_ask_llm_sends_custom_options(monkeypatch):
             "stream": False,
             "options": {
                 "num_predict": 300,
-                "repeat_penalty": 1.2,
                 "temperature": 0.2,
+                "repeat_penalty": 1.2,
             },
         }
         assert timeout == (5, 120)
@@ -67,4 +66,5 @@ def test_ask_llm_sends_custom_options(monkeypatch):
         "Test sorusu",
         temperature=0.2,
         max_tokens=300,
+        repeat_penalty=1.2,
     ) == "Test cevabı."

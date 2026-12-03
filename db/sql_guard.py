@@ -112,6 +112,12 @@ def check_sql(sql):
     if keyword:
         return False, f"Yasaklı komut: {keyword.group(1).upper()}"
 
+    # Text check as well as the authorizer below: some Python builds ship SQLite without
+    # load_extension, and there the authorizer is never asked about it.
+    function = re.search(r"\b(" + "|".join(FORBIDDEN_FUNCTIONS) + r")\s*\(", text, flags=re.IGNORECASE)
+    if function:
+        return False, f"Yasaklı fonksiyon: {function.group(1).lower()}"
+
     return _check_tables(sql.strip().rstrip(";"))
 
 

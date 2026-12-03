@@ -209,4 +209,5 @@ def test_route_passes_temperature_zero(monkeypatch):
     assert len(calls) == 1
     assert question in calls[0]["prompt"]
     assert calls[0]["temperature"] == 0
-    assert calls[0]["max_tokens"] == 10
+    # A 10-token limit cut the answer before the route word (accuracy fell to 36.7%)
+    assert calls[0]["max_tokens"] is None

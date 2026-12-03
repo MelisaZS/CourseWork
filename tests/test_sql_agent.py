@@ -16,7 +16,7 @@ def seeded_db(tmp_path_factory):
 
 def fake_llm(output):
     """Replace the LLM with a function that always returns the given text."""
-    return lambda prompt: output
+    return lambda prompt, **kwargs: output
 
 
 # --- extract_sql
@@ -101,3 +101,17 @@ def test_ollama_error_is_passed_through(seeded_db, monkeypatch):
 def test_missing_database(tmp_path):
     result = answer_from_db("Kaç müşterimiz var?", db_path=tmp_path / "yok.db")
     assert result["answer"] == sql_agent.NO_DB_MESSAGE
+
+
+def test_sql_is_generated_with_temperature_zero(seeded_db, monkeypatch):
+    """The same question must always give the same SQL, so the LLM runs with temperature 0
+    and without a repeat penalty (it damaged table and column names)."""
+    calls = []
+
+    def recording_llm(prompt, **kwargs):
+        calls.append(kwargs)
+        return "SELECT COUNT(*) FROM customers;"
+
+    monkeypatch.setattr(sql_agent, "ask_llm", recording_llm)
+    answer_from_db("Kaç müşterimiz var?", db_path=seeded_db)
+    assert calls == [{"temperature": 0}]

@@ -43,7 +43,7 @@ def summarize_pdf(source: str | Path) -> str:
         f"PDF metni:\n{text[:SUMMARY_CHAR_LIMIT]}"
     )
 
-    summary = ask_llm(prompt, max_tokens=300).strip()
+    summary = ask_llm(prompt, max_tokens=300, repeat_penalty=1.2).strip()
     if not summary or summary == OLLAMA_ERROR:
         return OLLAMA_ERROR
 

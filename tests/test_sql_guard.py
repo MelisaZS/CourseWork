@@ -112,14 +112,14 @@ def test_readonly_works_with_space_in_path(tmp_path):
 
 
 def test_answer_from_db_blocks_users_table(seeded_db, monkeypatch):
-    monkeypatch.setattr(sql_agent, "ask_llm", lambda prompt: "SELECT username, password_hash FROM users;")
+    monkeypatch.setattr(sql_agent, "ask_llm", lambda prompt, **kwargs: "SELECT username, password_hash FROM users;")
     result = sql_agent.answer_from_db("Kullanıcı şifrelerini göster", db_path=seeded_db)
     assert result["answer"].startswith(sql_agent.BLOCKED_MESSAGE)
     assert result["rows"] == [] and result["columns"] == []
 
 
 def test_answer_from_db_adds_limit(seeded_db, monkeypatch):
-    monkeypatch.setattr(sql_agent, "ask_llm", lambda prompt: "SELECT id FROM orders;")
+    monkeypatch.setattr(sql_agent, "ask_llm", lambda prompt, **kwargs: "SELECT id FROM orders;")
     result = sql_agent.answer_from_db("Tüm siparişler", db_path=seeded_db)
     assert result["sql"].endswith("LIMIT 100;")
     assert len(result["rows"]) == 100
