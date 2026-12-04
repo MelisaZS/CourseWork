@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ISO/IEC 25010 Kalite Raporu | Docmind</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5f7fb;
+      color: #1c2640;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    a {
+      color: #304dd9;
+    }
+
+    .panel {
+      background: white;
+      border: 1px solid #dce2ed;
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .muted {
+      color: #63708a;
+    }
+
+    .scroll {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 18px;
+    }
+
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 12px;
+      border-bottom: 1px solid #e7ebf3;
+    }
+
+    th {
+      background: #f0f3fa;
+    }
+
+    .ok {
+      color: #167347;
+      font-weight: bold;
+    }
+
+    .fail {
+      color: #a33b26;
+      font-weight: bold;
+    }
+
+    .missing {
+      color: #626d7b;
+    }
+
+    .note {
+      margin-top: 22px;
+      line-height: 1.6;
+    }
+
+    code {
+      background: #eef1f8;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <header>
+      <h1>ISO/IEC 25010 Kalite Raporu</h1>
+      <a href="{{ url_for('index') }}">Ana sayfaya dön</a>
+    </header>
+
+    <section class="panel">
+      <p class="muted">
+        Değerler yerel ölçümlerden ve eval/ klasöründeki
+        JSON raporlarından okunur.
+      </p>
+
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Kalite özelliği</th>
+              <th>Metrik</th>
+              <th>Ölçüm</th>
+              <th>Sonuç</th>
+              <th>Hedef</th>
+              <th>Durum</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for row in rows %}
+            <tr>
+              <td>{{ row.category }}</td>
+              <td>{{ row.metric }}</td>
+              <td>{{ row.measurement }}</td>
+              <td>{{ row.value }}</td>
+              <td>{{ row.target }}</td>
+              <td>
+                <span class="{{ 'ok' if row.status == 'Karşılandı' else 'fail' if row.status == 'Hedef altında' else 'missing' }}">
+                  {{ row.status }}
+                </span>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <p>
+          <strong>Ölçüm notu:</strong>
+          Performans değerleri her kaynak için 10 gerçek sorunun
+          yanıt süresidir. Ortalama, en yavaş yanıt ve p95
+          milisaniye cinsindendir.
+          Başarısız yanıtlar da süreye dahildir.
+          Hedefin karşılanması için 10 sorunun tamamının
+          başarılı olması gerekir.
+        </p>
+
+        <p>
+          Hedef eşikleri proje rehberinde sayısal olarak
+          belirtilmediği için öneri niteliğindedir.
+          Hedefleri ekipçe kesinleştirebilirsiniz.
+          Eksik veya çalıştırılmamış ölçümler
+          "Ölçülmedi" görünür.
+        </p>
+
+        <p>
+          <strong>Performans ölçümü:</strong>
+          <code>python -m eval.performance</code>
+        </p>
+
+        <p>
+          <strong>Test, Ruff ve Bandit:</strong>
+          <code>python -m eval.performance --checks</code>
+        </p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

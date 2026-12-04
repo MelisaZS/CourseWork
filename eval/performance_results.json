@@ -1,0 +1,215 @@
+{
+  "generated_at": "2026-12-04T03:32:33+03:00",
+  "sources": {
+    "db": {
+      "count": 10,
+      "successful": 9,
+      "failed": 1,
+      "average_ms": 4110.65,
+      "slowest_ms": 7075.77,
+      "p95_ms": 6918.17,
+      "details": [
+        {
+          "question": "Toplam kaç tedarikçimiz var?",
+          "duration_ms": 2810.93,
+          "success": true,
+          "error": null
+        },
+        {
+          "question": "İstanbul'da yaşayan kaç müşterimiz var?",
+          "duration_ms": 4302.36,
+          "success": true,
+          "error": null
+        },
+        {
+          "question": "Stoku tükenmiş ürünler hangileri?",
+          "duration_ms": 6725.54,
+          "success": true,
+          "error": null
+        },
+        {
+          "question": "Elektronik kategorisinde kaç ürün satıyoruz?",
+          "duration_ms": 3603.54,
+          "success": true,
+          "error": null
+        },
+        {
+          "question": "İptal edilen siparişlerin toplam tutarı ne kadar?",
+          "duration_ms": 7075.77,
+          "success": true,
+          "error": null
+        },
+        {
+          "question": "Ortalama sipariş tutarı kaç TL?",
+          "duration_ms": 3189.45,
+          "success": true,
+          "error": null
+        },
+        {
+          "question": "Hiç sipariş vermemiş kaç müşteri var?",
+          "duration_ms": 3116.3,
+          "success": true,
+          "error": null
+        },
+        {
+          "question": "En fazla ürün sağlayan tedarikçi hangisi?",
+          "duration_ms": 3431.58,
+          "success": true,
+          "error": null
+        },
+        {
+          "question": "Ekim 2026'da kaç sipariş teslim edildi?",
+          "duration_ms": 3536.8,
+          "success": false,
+          "error": "Sorgu güvenlik kontrolünden geçmedi: Geçersiz SQL: near \"FROM\": syntax error"
+        },
+        {
+          "question": "Güncel stok miktarı en düşük 5 ürünü listeler misin?",
+          "duration_ms": 3314.25,
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    "doc": {
+      "count": 10,
+      "successful": 10,
+      "failed": 0,
+      "average_ms": 7527.08,
+      "slowest_ms": 12152.83,
+      "p95_ms": 11283.02,
+      "details": [
+        {
+          "question": "PDF'e göre Transformer mimarisi hangi yıl geliştirildi?",
+          "duration_ms": 12152.83,
+          "success": true,
+          "error": null
+        },
+        {
+          "question": "Belgede LSTM ve GRU'nun RNN'lere göre avantajı nasıl açıklanıyor?",
+          "duration_ms": 8173.06,
+          "success": true,
+          "error": null
+        },
+        {
+          "question": "Dokümanda BERT modeli hakkında ne söyleniyor?",
+          "duration_ms": 10219.93,
+          "success": true,
+          "error": null
+        },
+        {
+          "question": "Yüklediğim dosyada Düşünce Ağacı (Tree-of-Thought) yöntemi nasıl anlatılıyor?",
+          "duration_ms": 6781.93,
+          "success": true,
+          "error": null
+        },
+        {
+          "question": "Raporda rol tabanlı istemlemeye hangi örnek verilmiş?",
+          "duration_ms": 5217.37,
+          "success": true,
+          "error": null
+        },
+        {
+          "question": "PDF'te büyük dil modellerinin zayıf yönleri olarak neler sayılıyor?",
+          "duration_ms": 7218.75,
+          "success": true,
+          "error": null
+        },
+        {
+          "question": "Belgeye göre talimat ayarlamanın (instruction tuning) ChatGPT'nin gelişimindeki rolü nedir?",
+          "duration_ms": 7108.49,
+          "success": true,
+          "error": null
+        },
+        {
+          "question": "Hafıza destekli istemleme nedir?",
+          "duration_ms": 5076.02,
+          "success": true,
+          "error": null
+        },
+        {
+          "question": "Düşünce zinciri istemlemenin faydası ne?",
+          "duration_ms": 5297.36,
+          "success": true,
+          "error": null
+        },
+        {
+          "question": "Belirsizlik azaltıcı istemleme nasıl çalışır?",
+          "duration_ms": 8025.09,
+          "success": true,
+          "error": null
+        }
+      ]
+    },
+    "web": {
+      "count": 10,
+      "successful": 7,
+      "failed": 3,
+      "average_ms": 4833.88,
+      "slowest_ms": 6365.28,
+      "p95_ms": 6269.62,
+      "details": [
+        {
+          "question": "Bugün İstanbul'da hava kaç derece?",
+          "duration_ms": 6365.28,
+          "success": true,
+          "error": null
+        },
+        {
+          "question": "Gram altının güncel fiyatı ne kadar?",
+          "duration_ms": 5658.87,
+          "success": true,
+          "error": null
+        },
+        {
+          "question": "Bitcoin şu anda kaç dolar?",
+          "duration_ms": 2749.35,
+          "success": false,
+          "error": "Web'de bu soruyla ilgili sonuç bulunamadı ya da internet bağlantısı yok."
+        },
+        {
+          "question": "Python'un en son sürümü hangisi?",
+          "duration_ms": 2488.43,
+          "success": false,
+          "error": "Web'de bu soruyla ilgili sonuç bulunamadı ya da internet bağlantısı yok."
+        },
+        {
+          "question": "Bu hafta Türkiye'de öne çıkan teknoloji haberleri neler?",
+          "duration_ms": 5800.33,
+          "success": true,
+          "error": null
+        },
+        {
+          "question": "DeepSeek'in en son yayınladığı model hangisi?",
+          "duration_ms": 5101.84,
+          "success": true,
+          "error": null
+        },
+        {
+          "question": "İstanbul Kültür Üniversitesi'nin şu anki rektörü kim?",
+          "duration_ms": 5674.73,
+          "success": true,
+          "error": null
+        },
+        {
+          "question": "Bu akşam hangi futbol maçları var?",
+          "duration_ms": 2787.64,
+          "success": false,
+          "error": "Web'de bu soruyla ilgili sonuç bulunamadı ya da internet bağlantısı yok."
+        },
+        {
+          "question": "iPhone'un Türkiye'deki güncel satış fiyatı ne kadar?",
+          "duration_ms": 6152.7,
+          "success": true,
+          "error": null
+        },
+        {
+          "question": "Son deprem nerede ve kaç büyüklüğünde oldu?",
+          "duration_ms": 5559.65,
+          "success": true,
+          "error": null
+        }
+      ]
+    }
+  }
+}

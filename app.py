@@ -16,6 +16,7 @@ from auth.audit import log_event
 from auth.decorators import current_user, is_safe_next, login_required, role_required
 from auth.privacy import protect_response
 from auth.users import UPLOAD_ROLES, allowed_routes, check_login
+from eval.performance import report_rows
 from rag.indexer import rebuild_index
 
 app = Flask(__name__)
@@ -261,11 +262,13 @@ def upload():
                 "PDF özeti oluşturulamadı: %s",
                 path.name,
             )
+
     log_event(
         current_user(),
         "upload_success",
         {"result": "success", "file_count": len(saved_paths)},
     )
+
     return redirect(
         url_for("index", uploaded=len(files))
     )
@@ -276,6 +279,13 @@ def upload():
 def admin():
     """Security panel: audit log, rejected requests, users and daily question counts."""
     return render_template("admin.html", **admin_dashboard())
+
+
+@app.route("/report")
+@login_required
+def report():
+    """Show ISO/IEC 25010 quality results from evaluation JSON files."""
+    return render_template("report.html", rows=report_rows())
 
 
 if __name__ == "__main__":
