@@ -290,4 +290,8 @@ def report():
 
 if __name__ == "__main__":
     # Debug mode only when FLASK_DEBUG=1 is set (never on by default)
-    app.run(debug=os.environ.get("FLASK_DEBUG") == "1")
+    app.run(
+        host=config.FLASK_HOST,
+        port=config.FLASK_PORT,
+        debug=os.environ.get("FLASK_DEBUG") == "1",
+    )
