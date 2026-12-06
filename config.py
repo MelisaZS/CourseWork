@@ -23,9 +23,10 @@ CHUNK_OVERLAP = 40
 # Retrieval
 TOP_K = 3
 
-# Local LLM (Ollama)
-OLLAMA_URL = "http://localhost:11434"
-OLLAMA_MODEL = "llama3.2"
+# Local LLM (Ollama). Both can be overridden with environment variables:
+# Docker sets OLLAMA_URL=http://ollama:11434 (the Ollama service name in docker-compose.yml).
+OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://localhost:11434")
+OLLAMA_MODEL = os.environ.get("OLLAMA_MODEL", "llama3.2")
 
 # Web search (DuckDuckGo)
 WEB_MAX_RESULTS = 3
@@ -37,3 +38,8 @@ SECRET_KEY = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
 
 # bcrypt cost factor for password hashes (tests lower it to run fast)
 BCRYPT_ROUNDS = 12
+
+# Flask server address. Locally only this computer can connect (127.0.0.1);
+# Docker sets FLASK_HOST so the app is reachable from outside its container.
+FLASK_HOST = os.environ.get("FLASK_HOST", "127.0.0.1")
+FLASK_PORT = int(os.environ.get("FLASK_PORT", "5000"))

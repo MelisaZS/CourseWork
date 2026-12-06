@@ -1,0 +1,46 @@
+# One-command setup:  docker compose up   ->   http://localhost:5000
+#
+# Two services:
+#   ollama - the local LLM server (model files are kept in the "ollama_models" volume)
+#   app    - the Flask app; it reaches Ollama by its service name: http://ollama:11434
+#
+# On the first start the app downloads the LLM model and the embedding model, then builds
+# the PDF index, the company database and the demo accounts. Later starts reuse all of them.
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    attach: false   # keep its health-check log lines out of "docker compose up" (see: docker compose logs ollama)
+    volumes:
+      - ollama_models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  app:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      OLLAMA_URL: ${OLLAMA_URL:-http://ollama:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2}
+      CREATE_DEMO_USERS: "1"
+    env_file:
+      # FERNET_KEY and SECRET_KEY (see .env.example); the app also runs without this file
+      - path: .env
+        required: false
+    volumes:
+      - ./data:/app/data                     # PDFs, index.json, company.db, summaries.json
+      - ./uploads:/app/uploads               # PDFs uploaded on the web page
+      - hf_cache:/root/.cache/huggingface    # embedding model, downloaded once
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  ollama_models:
+  hf_cache:
