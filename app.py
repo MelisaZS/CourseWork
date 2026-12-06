@@ -18,18 +18,35 @@ from auth.privacy import protect_response
 from auth.users import UPLOAD_ROLES, allowed_routes, check_login
 from eval.performance import report_rows
 from rag.indexer import rebuild_index
+from rag.pdf_loader import is_readable_pdf
 
 app = Flask(__name__)
 app.config.update(
     SECRET_KEY=config.SECRET_KEY,
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
+    # Flask answers a larger request with 413 (see upload_too_large below)
+    MAX_CONTENT_LENGTH=config.MAX_UPLOAD_MB * 1024 * 1024,
 )
 
 
 @app.context_processor
 def inject_user():
-    return {"current_user": current_user()}
+    return {"current_user": current_user(), "max_upload_mb": config.MAX_UPLOAD_MB}
+
+
+@app.errorhandler(413)
+def upload_too_large(error):
+    user = current_user()
+    if user:
+        log_event(user, "upload_failed", {"result": "denied", "reason": "file_too_large"})
+    return render_template(
+        "index.html",
+        question="",
+        results=[],
+        error=f"Dosyalar çok büyük. Tek seferde en fazla {config.MAX_UPLOAD_MB} MB yüklenebilir.",
+        uploaded=0,
+    ), 413
 
 
 @app.route("/login", methods=["GET", "POST"])
@@ -236,6 +253,30 @@ def upload():
 
         file.save(destination)
         saved_paths.append(destination)
+
+    # A broken, non-PDF or password-protected file must not stay in the folder:
+    # the index is rebuilt from every PDF there.
+    unreadable = [path.name for path in saved_paths if not is_readable_pdf(path)]
+
+    if unreadable:
+        for path in saved_paths:
+            path.unlink(missing_ok=True)
+
+        log_event(
+            current_user(),
+            "upload_failed",
+            {"result": "denied", "reason": "invalid_pdf"},
+        )
+        return render_template(
+            "index.html",
+            question="",
+            results=[],
+            error=(
+                "Şu dosyalar okunamadı (bozuk, PDF değil ya da şifre korumalı): "
+                f"{', '.join(unreadable)}. Hiçbir dosya yüklenmedi."
+            ),
+            uploaded=0,
+        ), 400
 
     try:
         rebuild_index()

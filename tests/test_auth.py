@@ -178,3 +178,23 @@ def test_upload_panel_only_for_admin_and_employee(client):
     client.post("/logout")
     login(client, "mehmet", "Guclu.Sifre2")
     assert 'action="/upload"' in client.get("/").get_data(as_text=True)
+
+
+def test_redirect_with_hidden_characters_is_not_followed(client):
+    # Browsers drop tabs and line breaks in a URL: "/<tab>/evil.com" would open "//evil.com".
+    for target in ("/\t/evil.com", "/\n/evil.com", "/\r/evil.com", "/ /evil.com", "/\x00/evil.com"):
+        assert not is_safe_next(target), repr(target)
+
+    response = login(client, "ayse", "Guclu.Sifre1", "/\t/evil.com")
+    assert response.status_code == 302
+    assert response.headers["Location"] == "/"
+
+    client.post("/logout")
+    response = login(client, "ayse", "Guclu.Sifre1", "/\n/evil.com")
+    assert response.status_code == 302  # used to crash with a 500 error
+    assert response.headers["Location"] == "/"
+
+
+def test_normal_paths_are_still_allowed_after_login():
+    for target in ("/", "/admin", "/report", "/?uploaded=2", "/?q=%C3%B6zet"):
+        assert is_safe_next(target), target

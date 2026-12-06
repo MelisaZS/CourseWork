@@ -124,6 +124,7 @@ def test_normal_question_is_logged(client, monkeypatch):
 def test_successful_pdf_upload_is_logged(
     client,
     monkeypatch,
+    pdf_bytes,
 ):
     login(client)
 
@@ -143,7 +144,7 @@ def test_successful_pdf_upload_is_logged(
         "/upload",
         data={
             "files": (
-                BytesIO(b"%PDF-1.4 test content"),
+                BytesIO(pdf_bytes),
                 "test.pdf",
             ),
         },

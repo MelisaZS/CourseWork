@@ -4,7 +4,13 @@ import os
 import secrets
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 BASE_DIR = Path(__file__).resolve().parent
+
+# Read SECRET_KEY, FERNET_KEY ... from a local .env file (see .env.example).
+# Values already set in the environment (Docker, CI) are never overwritten.
+load_dotenv(BASE_DIR / ".env", override=False)
 
 # Data locations
 PDF_DIR = BASE_DIR / "data" / "pdfs"
@@ -35,6 +41,9 @@ WEB_REGION = "tr-tr"
 # Flask session signing key. Set SECRET_KEY in the environment (.env) to keep users
 # logged in across restarts; otherwise a random key is generated at every start.
 SECRET_KEY = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
+
+# Largest upload request (all selected PDFs together); a bigger one is rejected with an error message
+MAX_UPLOAD_MB = 50
 
 # bcrypt cost factor for password hashes (tests lower it to run fast)
 BCRYPT_ROUNDS = 12

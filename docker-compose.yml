@@ -23,7 +23,9 @@ services:
   app:
     build: .
     ports:
-      - "5000:5000"
+      # Published on this computer only (127.0.0.1): other devices on the network cannot reach
+      # the app and its demo accounts. Port busy? Change the left number, e.g. "127.0.0.1:5001:5000".
+      - "127.0.0.1:5000:5000"
     environment:
       OLLAMA_URL: ${OLLAMA_URL:-http://ollama:11434}
       OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2}

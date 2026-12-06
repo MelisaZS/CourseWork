@@ -1,15 +1,23 @@
 
 document.addEventListener("DOMContentLoaded", () => {
+  // The upload panel is only on the page for roles that may upload (not for guests).
+  const uploadForm = document.getElementById("uploadForm");
+
+  if (uploadForm) {
+    setupUpload(uploadForm);
+  }
+
+  setupSearch();
+});
+
+function setupUpload(uploadForm) {
   const fileInput = document.getElementById("pdfFiles");
   const dropzone = document.getElementById("dropzone");
   const chooseButton = document.getElementById("chooseFiles");
   const fileList = document.getElementById("fileList");
   const fileStatus = document.getElementById("fileStatus");
-  const uploadForm = document.getElementById("uploadForm");
   const uploadButton = document.getElementById("uploadButton");
-  const searchForm = document.getElementById("searchForm");
-  const searchButton = document.getElementById("searchButton");
-  const questionInput = document.getElementById("question");
+  const maxUploadMb = Number(uploadForm.dataset.maxMb) || 0;
 
   // Open the native file picker.
   chooseButton.addEventListener("click", (event) => {
@@ -106,7 +114,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Prevent duplicate uploads.
+  // Check the selection, then prevent duplicate uploads.
   uploadForm.addEventListener("submit", (event) => {
     const files = Array.from(fileInput.files);
 
@@ -122,9 +130,28 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
+    // The server rejects a larger request; tell the user before sending it.
+    const totalBytes = files.reduce((sum, file) => sum + file.size, 0);
+
+    if (maxUploadMb && totalBytes > maxUploadMb * 1024 * 1024) {
+      event.preventDefault();
+      fileStatus.textContent =
+        `Dosyalar çok büyük (${formatSize(totalBytes)}). ` +
+        `Tek seferde en fazla ${maxUploadMb} MB yüklenebilir.`;
+      return;
+    }
+
     uploadButton.disabled = true;
     uploadButton.textContent = "PDF'ler işleniyor...";
   });
+}
+
+function setupSearch() {
+  const searchForm = document.getElementById("searchForm");
+  const searchButton = document.getElementById("searchButton");
+  const questionInput = document.getElementById("question");
+
+  if (!searchForm || !searchButton || !questionInput) return;
 
   // Example question shortcuts.
   document.querySelectorAll(".suggestion").forEach((button) => {
@@ -146,7 +173,7 @@ document.addEventListener("DOMContentLoaded", () => {
     searchButton.textContent = "Aranıyor...";
   });
 
-  // Bring search results into view after a completed search.
+  // Bring the answer into view after a completed question (document, database or web).
   if (document.body.dataset.hasResults === "true") {
     const results = document.getElementById("results");
 
@@ -157,4 +184,4 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     }
   }
-});
+}

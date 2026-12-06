@@ -18,8 +18,14 @@ def current_user():
 
 
 def is_safe_next(target):
-    """Only allow redirects to paths on this site (blocks //evil.com and http://...)."""
-    return bool(target) and target.startswith("/") and not target.startswith("//") and "\\" not in target
+    """Only allow redirects to paths on this site (blocks //evil.com and http://...).
+
+    Whitespace and control characters are rejected too: browsers drop tabs and line
+    breaks inside a URL, so "/<tab>/evil.com" would be opened as "//evil.com".
+    """
+    if not target or not target.startswith("/") or target.startswith("//") or "\\" in target:
+        return False
+    return not any(char.isspace() or not char.isprintable() for char in target)
 
 
 def login_required(view):

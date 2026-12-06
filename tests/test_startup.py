@@ -241,3 +241,37 @@ def test_dockerignore_keeps_secrets_and_local_data_out_of_the_image():
     ignored = read(".dockerignore").split()
     for entry in (".env", ".git", "data/*.db", "data/index.json", "uploads"):
         assert entry in ignored
+
+
+# --- settings from .env, encryption warning, published port -------------------
+
+
+def test_config_reads_secret_key_from_a_local_env_file(tmp_path):
+    (tmp_path / "config.py").write_text(read("config.py"), encoding="utf-8")
+    (tmp_path / ".env").write_text("SECRET_KEY=from-env-file\n", encoding="utf-8")
+    env = {k: v for k, v in os.environ.items() if k != "SECRET_KEY"}
+    command = [sys.executable, "-c", "import config; print(config.SECRET_KEY)"]
+
+    result = subprocess.run(command, cwd=tmp_path, env=env, capture_output=True, text=True, check=True)
+    assert result.stdout.strip() == "from-env-file"
+
+    # A value already in the environment (Docker, CI) wins over the file
+    env["SECRET_KEY"] = "from-environment"
+    result = subprocess.run(command, cwd=tmp_path, env=env, capture_output=True, text=True, check=True)
+    assert result.stdout.strip() == "from-environment"
+
+
+def test_startup_warns_when_personal_fields_will_not_be_encrypted(monkeypatch, capsys):
+    monkeypatch.delenv("FERNET_KEY", raising=False)
+    assert startup.warn_if_not_encrypting() is True
+    assert "ŞİFRELENMEDEN" in capsys.readouterr().out
+
+    monkeypatch.setenv("FERNET_KEY", "any-key")
+    assert startup.warn_if_not_encrypting() is False
+    assert capsys.readouterr().out == ""
+
+
+def test_compose_publishes_the_app_on_this_computer_only():
+    compose = read("docker-compose.yml")
+    assert '- "127.0.0.1:5000:5000"' in compose
+    assert '- "5000:5000"' not in compose

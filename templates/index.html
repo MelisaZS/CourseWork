@@ -14,7 +14,7 @@
   <script defer src="{{ url_for('static', filename='app.js') }}"></script>
 </head>
 
-<body data-has-results="{{ 'true' if results else 'false' }}">
+<body data-has-results="{{ 'true' if (results or answer) else 'false' }}">
   <div class="ambient ambient-one"></div>
   <div class="ambient ambient-two"></div>
 
@@ -109,7 +109,8 @@
         <form id="uploadForm"
               action="{{ url_for('upload') }}"
               method="POST"
-              enctype="multipart/form-data">
+              enctype="multipart/form-data"
+              data-max-mb="{{ max_upload_mb }}">
 
           <div class="dropzone" id="dropzone" tabindex="0"
                role="button" aria-label="PDF dosyası seç">
@@ -142,7 +143,7 @@
             </button>
 
             <div class="dropzone-hint">
-              PDF formatı · Birden fazla dosya desteklenir
+              PDF formatı · Birden fazla dosya desteklenir · En fazla {{ max_upload_mb }} MB
             </div>
           </div>
 

@@ -7,6 +7,7 @@ Steps (each one is skipped when it is already done, so restarts are fast):
 1. Wait until Ollama answers and download the LLM model if it is missing.
 2. Build the PDF index if data/index.json does not exist (rag.indexer.rebuild_index).
 3. Create and fill the company database if it does not exist (db/seed.py).
+   Phone and TC numbers are encrypted only when FERNET_KEY is set; a warning is printed if it is not.
 4. Create the demo accounts if there are no users yet (set CREATE_DEMO_USERS=0 to skip).
 5. Start the Flask app: python app.py
 """
@@ -156,6 +157,15 @@ def ensure_demo_users():
     return created
 
 
+def warn_if_not_encrypting():
+    """Say clearly when personal fields will be stored without encryption. Returns True if a warning was printed."""
+    if os.environ.get("FERNET_KEY"):
+        return False
+    log("UYARI: FERNET_KEY tanımlı değil. Yeni oluşturulan veritabanında müşteri telefon ve")
+    log("       TC numaraları ŞİFRELENMEDEN saklanır. Şifreleme için .env dosyası oluşturun (.env.example).")
+    return True
+
+
 def main():
     log(f"Ollama bekleniyor: {config.OLLAMA_URL}")
     if wait_for_ollama():
@@ -164,6 +174,7 @@ def main():
         log("Ollama'ya ulaşılamadı. Uygulama açılacak ama LLM cevapları çalışmayacak.")
 
     ensure_index()
+    warn_if_not_encrypting()
     ensure_database()
     ensure_demo_users()
 

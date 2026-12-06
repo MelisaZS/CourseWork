@@ -32,6 +32,8 @@ REASON_LABELS = {
     "prompt_injection": "Prompt injection şüphesi",
     "no_file_selected": "Dosya seçilmedi",
     "invalid_file_type": "PDF olmayan dosya",
+    "invalid_pdf": "Okunamayan PDF (bozuk ya da şifreli)",
+    "file_too_large": "Dosya çok büyük",
     "index_failed": "PDF index'i güncellenemedi",
 }
 ROUTE_LABELS = {"db": "Veritabanı", "doc": "Doküman", "web": "Web"}
