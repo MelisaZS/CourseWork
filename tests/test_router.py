@@ -211,3 +211,79 @@ def test_route_passes_temperature_zero(monkeypatch):
     assert calls[0]["temperature"] == 0
     # A 10-token limit cut the answer before the route word (accuracy fell to 36.7%)
     assert calls[0]["max_tokens"] is None
+
+
+def test_default_route_is_logged_when_llm_is_unreachable(monkeypatch, caplog):
+    monkeypatch.setattr(router, "ask_llm", lambda prompt, **kwargs: router.OLLAMA_ERROR)
+
+    with caplog.at_level("WARNING", logger="agent.router"):
+        assert router.route("Bugün dolar kaç TL?") == "doc"
+
+    assert "LLM'e ulaşılamadı" in caplog.text
+
+
+def test_default_route_is_logged_with_raw_answer_when_no_route_word(monkeypatch, caplog):
+    monkeypatch.setattr(
+        router,
+        "ask_llm",
+        lambda prompt, **kwargs: "Bu soruya internetten bakmak gerekir.",
+    )
+
+    with caplog.at_level("WARNING", logger="agent.router"):
+        assert router.route("Bugün dolar kaç TL?") == "doc"
+
+    assert "rota bulunamadı" in caplog.text
+    assert "internetten bakmak" in caplog.text
+
+
+def test_clear_route_is_not_logged(monkeypatch, caplog):
+    monkeypatch.setattr(router, "ask_llm", lambda prompt, **kwargs: "web")
+
+    with caplog.at_level("WARNING", logger="agent.router"):
+        assert router.route("Bugün dolar kaç TL?") == "web"
+
+    assert caplog.text == ""
+
+
+def test_route_asks_again_when_first_answer_has_no_route_word(monkeypatch):
+    prompts = []
+
+    def fake_llm(prompt, **kwargs):
+        prompts.append(prompt)
+        return "Dolar 6.50 TL." if len(prompts) == 1 else "web"
+
+    monkeypatch.setattr(router, "ask_llm", fake_llm)
+
+    assert router.route("Bugün dolar kaç TL?") == "web"
+    assert len(prompts) == 2
+    assert prompts[0].endswith("Rota:")
+    assert prompts[1].endswith(router.RETRY_LINE)
+
+
+def test_route_asks_only_twice_before_using_the_default(monkeypatch, caplog):
+    calls = []
+
+    def fake_llm(prompt, **kwargs):
+        calls.append(prompt)
+        return "Dolar 6.50 TL."
+
+    monkeypatch.setattr(router, "ask_llm", fake_llm)
+
+    with caplog.at_level("WARNING", logger="agent.router"):
+        assert router.route("Bugün dolar kaç TL?") == "doc"
+
+    assert len(calls) == 2
+    assert "rota bulunamadı" in caplog.text
+
+
+def test_clear_route_needs_a_single_llm_call(monkeypatch):
+    calls = []
+
+    def fake_llm(prompt, **kwargs):
+        calls.append(prompt)
+        return "db"
+
+    monkeypatch.setattr(router, "ask_llm", fake_llm)
+
+    assert router.route("Kaç müşterimiz var?") == "db"
+    assert len(calls) == 1

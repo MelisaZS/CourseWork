@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T00:01:52+03:00",
+  "generated_at": "2026-12-06T16:57:18+03:00",
   "recall_at_3": {
     "correct": 12,
     "total": 20,
@@ -518,7 +518,7 @@
         "id": 1,
         "question": "Toplam kaç müşterimiz var?",
         "reference_sql": "SELECT COUNT(*) FROM customers",
-        "generated_sql": "SELECT COUNT(*) AS customer_count FROM customers LIMIT 100;",
+        "generated_sql": "SELECT COUNT(*) FROM customers LIMIT 100;",
         "expected_rows": [
           [
             200
@@ -572,7 +572,7 @@
         "id": 4,
         "question": "Toplam kaç sipariş verilmiş?",
         "reference_sql": "SELECT COUNT(*) FROM orders",
-        "generated_sql": "SELECT COUNT(*) AS customer_count FROM customers LIMIT 100;",
+        "generated_sql": "SELECT COUNT(*) FROM orders LIMIT 100;",
         "expected_rows": [
           [
             400
@@ -580,17 +580,17 @@
         ],
         "actual_rows": [
           [
-            200
+            400
           ]
         ],
-        "correct": false,
-        "error": "Sonuç: 200"
+        "correct": true,
+        "error": null
       },
       {
         "id": 5,
         "question": "Elektronik kategorisinde kaç ürün var?",
         "reference_sql": "SELECT COUNT(*) FROM products WHERE category = 'Elektronik'",
-        "generated_sql": "SELECT COUNT(*) AS electronic_product_count FROM products WHERE category = 'Elektronik' LIMIT 100;",
+        "generated_sql": "SELECT COUNT(*) AS product_count FROM products WHERE category = 'Elektronik' LIMIT 50;",
         "expected_rows": [
           [
             10
@@ -608,7 +608,7 @@
         "id": 6,
         "question": "Ürünlerin ortalama fiyatı kaç TL?",
         "reference_sql": "SELECT ROUND(AVG(price), 2) FROM products",
-        "generated_sql": "SELECT ROUND(AVG(price), 2) AS average_price FROM products LIMIT 100;",
+        "generated_sql": "SELECT AVG(price) AS average_price FROM products LIMIT 100;",
         "expected_rows": [
           [
             3732.9
@@ -626,7 +626,7 @@
         "id": 7,
         "question": "İstanbul'da yaşayan kaç müşterimiz var?",
         "reference_sql": "SELECT COUNT(*) FROM customers WHERE city = 'İstanbul'",
-        "generated_sql": "SELECT COUNT(*) AS customer_count\nFROM customers\nWHERE city = 'İstanbul' LIMIT 100;",
+        "generated_sql": "SELECT COUNT(*) AS customer_count FROM customers WHERE city = 'İstanbul' LIMIT 100;",
         "expected_rows": [
           [
             50
@@ -662,7 +662,7 @@
         "id": 9,
         "question": "Kaç sipariş teslim edilmiş?",
         "reference_sql": "SELECT COUNT(*) FROM orders WHERE status = 'delivered'",
-        "generated_sql": "SELECT COUNT(*) AS delivery_count \nFROM orders \nWHERE status = 'delivered' LIMIT 100;",
+        "generated_sql": "SELECT COUNT(*) AS delivery_count FROM orders WHERE status = 'delivered' LIMIT 100;",
         "expected_rows": [
           [
             244
@@ -680,7 +680,7 @@
         "id": 10,
         "question": "Müşterilerimiz kaç farklı şehirde yaşıyor?",
         "reference_sql": "SELECT COUNT(DISTINCT city) FROM customers",
-        "generated_sql": "SELECT COUNT(DISTINCT city) AS city_count\nFROM customers LIMIT 100;",
+        "generated_sql": "SELECT COUNT(DISTINCT city) AS city_count FROM customers LIMIT 100;",
         "expected_rows": [
           [
             20
@@ -750,7 +750,7 @@
         "id": 12,
         "question": "Stoku en az olan 5 ürün hangisi?",
         "reference_sql": "SELECT name, stock FROM products ORDER BY stock ASC, id ASC LIMIT 5",
-        "generated_sql": "SELECT p.name, p.stock FROM products p ORDER BY p.stock ASC LIMIT 5;",
+        "generated_sql": "SELECT p.name, p.stock FROM products ORDER BY stock LIMIT 5;",
         "expected_rows": [
           [
             "Tükenmez Kalem Seti",
@@ -773,36 +773,15 @@
             41
           ]
         ],
-        "actual_rows": [
-          [
-            "Tükenmez Kalem Seti",
-            2
-          ],
-          [
-            "Akıllı Saat",
-            9
-          ],
-          [
-            "Spor Ayakkabı",
-            13
-          ],
-          [
-            "A4 Fotokopi Kağıdı",
-            24
-          ],
-          [
-            "Yün Atkı",
-            41
-          ]
-        ],
-        "correct": true,
-        "error": null
+        "actual_rows": [],
+        "correct": false,
+        "error": "Sorgu güvenlik kontrolünden geçmedi: Geçersiz SQL: no such column: p.name"
       },
       {
         "id": 13,
         "question": "En fazla ürün sağlayan 5 tedarikçi hangisi?",
         "reference_sql": "SELECT s.name, COUNT(p.id) AS n FROM suppliers s LEFT JOIN products p ON p.supplier_id = s.id GROUP BY s.id ORDER BY n DESC, s.id ASC LIMIT 5",
-        "generated_sql": "SELECT s.name, COUNT(p.id) AS supplier_count \nFROM suppliers s \nJOIN products p ON s.id = p.supplier_id \nGROUP BY s.id \nORDER BY supplier_count DESC \nLIMIT 5;",
+        "generated_sql": "SELECT s.name, COUNT(p.id) AS supplier_count FROM suppliers s JOIN products p ON p.supplier_id = s.id GROUP BY s.id ORDER BY supplier_count DESC LIMIT 5;",
         "expected_rows": [
           [
             "Zengin İthalat A.Ş.",
@@ -854,7 +833,7 @@
         "id": 14,
         "question": "Teslim edilen siparişlerin toplam tutarı kaç TL?",
         "reference_sql": "SELECT ROUND(COALESCE(SUM(total_price), 0), 2) FROM orders WHERE status = 'delivered'",
-        "generated_sql": "SELECT COUNT(*) AS customer_count FROM customers LIMIT 100;",
+        "generated_sql": "SELECT ROUND(SUM(o.total_price), 2) AS total_shipped FROM orders o WHERE o.status = 'shipped' LIMIT 100;",
         "expected_rows": [
           [
             1549834.9
@@ -862,11 +841,11 @@
         ],
         "actual_rows": [
           [
-            200
+            426530.3
           ]
         ],
         "correct": false,
-        "error": "Sonuç: 200"
+        "error": "Sonuç: 426530.3"
       },
       {
         "id": 15,

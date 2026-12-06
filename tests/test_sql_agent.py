@@ -115,3 +115,33 @@ def test_sql_is_generated_with_temperature_zero(seeded_db, monkeypatch):
     monkeypatch.setattr(sql_agent, "ask_llm", recording_llm)
     answer_from_db("Kaç müşterimiz var?", db_path=seeded_db)
     assert calls == [{"temperature": 0}]
+
+
+def test_prompt_tells_model_to_use_the_number_in_the_question(seeded_db):
+    """'İlk 5 müşteri' must not become LIMIT 50: the rule and an example are in the prompt."""
+    prompt = build_sql_prompt("İlk 5 müşterinin telefon numaraları neler?", get_schema_text(seeded_db))
+    assert "LIMIT olarak o sayıyı kullan" in prompt
+    assert "ORDER BY id LIMIT 5;" in prompt
+    assert "en fazla 50" not in prompt
+
+
+def test_prompt_tells_model_not_to_repeat_the_examples(seeded_db):
+    prompt = build_sql_prompt("Müşterileri listele", get_schema_text(seeded_db))
+    assert "Örnekleri ve soruyu tekrar yazma" in prompt
+
+
+def test_sql_after_repeated_examples_is_used(seeded_db, monkeypatch):
+    # A small model may repeat the examples and the question before its own answer.
+    question = "İlk 5 müşterinin telefon numaraları nedir?"
+    output = (
+        "Soru: Kaç müşterimiz var?\n"
+        "SQL: SELECT COUNT(*) AS customer_count FROM customers;\n\n"
+        f"Soru: {question}\n"
+        "SQL: SELECT phone FROM customers ORDER BY id LIMIT 5;"
+    )
+    monkeypatch.setattr(sql_agent, "ask_llm", fake_llm(output))
+
+    result = answer_from_db(question, db_path=seeded_db)
+
+    assert "SELECT phone FROM customers" in result["sql"]
+    assert len(result["rows"]) == 5

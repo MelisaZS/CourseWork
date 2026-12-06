@@ -23,7 +23,7 @@ FEW_SHOT_EXAMPLES = [
     ("Kaç müşterimiz var?",
      "SELECT COUNT(*) AS customer_count FROM customers;"),
     ("İstanbul'daki müşterileri listele",
-     "SELECT first_name, last_name, city FROM customers WHERE city = 'İstanbul' LIMIT 20;"),
+     "SELECT first_name, last_name, city FROM customers WHERE city = 'İstanbul' LIMIT 50;"),
     ("En pahalı 5 ürün hangisi?",
      "SELECT name, category, price FROM products ORDER BY price DESC LIMIT 5;"),
     ("En çok sipariş veren 5 müşteri kim?",
@@ -33,6 +33,8 @@ FEW_SHOT_EXAMPLES = [
      "SELECT p.category, ROUND(SUM(o.total_price), 2) AS total_sales FROM orders o "
      "JOIN products p ON p.id = o.product_id WHERE o.status != 'cancelled' "
      "GROUP BY p.category ORDER BY total_sales DESC;"),
+    ("İlk 5 müşterinin adı ve şehri nedir?",
+     "SELECT first_name, last_name, city FROM customers ORDER BY id LIMIT 5;"),
 ]
 
 NO_DB_MESSAGE = "Veritabanı bulunamadı. Önce 'python db/seed.py' komutunu çalıştırın."
@@ -64,10 +66,12 @@ def build_sql_prompt(question, schema_text):
         "Kurallar:\n"
         "- Sadece SELECT kullan, veriyi değiştiren komut yazma.\n"
         "- Sadece şemadaki tablo ve kolonları kullan.\n"
-        "- Liste döndüren sorgularda LIMIT kullan (en fazla 50).\n"
+        "- Soruda bir sayı varsa (örnek: 'ilk 5', 'en çok 10') LIMIT olarak o sayıyı kullan.\n"
+        "- Soruda sayı yoksa liste döndüren sorgularda LIMIT 50 kullan.\n"
         "- order status değerleri: pending, shipped, delivered, cancelled.\n"
         "- Tarihler YYYY-MM-DD formatında metin olarak tutulur.\n"
-        "- Açıklama yazma, sadece SQL döndür.\n\n"
+        "- Açıklama yazma, sadece SQL döndür.\n"
+        "- Örnekleri ve soruyu tekrar yazma; yalnızca son sorunun SQL sorgusunu yaz.\n\n"
         f"Şema:\n{schema_text}\n\n"
         f"Örnekler:\n{examples}\n\n"
         f"Soru: {question}\nSQL:"
@@ -120,7 +124,12 @@ def answer_from_db(question, db_path=None):
     if llm_output == OLLAMA_ERROR:
         return _result(OLLAMA_ERROR)
 
-    sql = extract_sql(llm_output)
+    # Small models sometimes repeat the examples and the question before the answer;
+    # extract_sql would then return the SQL of the first example. Read the part after
+    # the repeated question first.
+    asked = (question or "").strip()
+    answer_part = llm_output.rsplit(asked, 1)[-1] if asked else llm_output
+    sql = extract_sql(answer_part) or extract_sql(llm_output)
     if not sql:
         return _result(NO_SQL_MESSAGE)
     if not is_select(sql):

@@ -1,14 +1,21 @@
 
 """LLM-based question router for database, PDF and web sources."""
 
+import logging
 import re
 
-from agent.llm import ask_llm
+from agent.llm import OLLAMA_ERROR, ask_llm
 from agent.web_search import answer_from_web
 from db.sql_agent import answer_from_db
 from rag.answer import answer_from_docs
 
+logger = logging.getLogger(__name__)
+
 VALID_ROUTES = {"db", "doc", "web"}
+ROUTE_WORD = re.compile(r"\b(db|doc|web)\b")
+
+# Last line of the second attempt (replaces the final "Rota:" of the prompt).
+RETRY_LINE = "Yukarıdaki sorunun rotası tek kelimeyle (db, doc veya web):"
 
 ROUTE_EXAMPLES = [
     ("Kaç müşterimiz var?", "db"),
@@ -71,13 +78,37 @@ def route(question):
 
     # No tight token limit: small models often repeat the question before the route
     # word, and a 10-token limit cut the answer off before it (everything fell to "doc").
+    prompt = build_route_prompt(question)
     llm_response = ask_llm(
-        build_route_prompt(question),
+        prompt,
         temperature=0,
     )
 
-    match = re.search(r"\b(db|doc|web)\b", llm_response.lower())
-    return match.group(1) if match else "doc"
+    # The default route is "doc". Log why it was used, otherwise a failed or unclear
+    # LLM answer looks exactly like a normal document question.
+    if llm_response == OLLAMA_ERROR:
+        logger.warning("Router: LLM'e ulaşılamadı, varsayılan 'doc' rotası kullanıldı.")
+        return "doc"
+
+    match = ROUTE_WORD.search(llm_response.lower())
+    if not match:
+        # Small models sometimes answer the question itself ("Dolar 6.50 TL.") instead of
+        # naming a route. Ask once more with a stricter last line before using the default.
+        retry_response = ask_llm(
+            prompt.removesuffix("Rota:") + RETRY_LINE,
+            temperature=0,
+        )
+        match = ROUTE_WORD.search(retry_response.lower())
+
+    if not match:
+        logger.warning(
+            "Router: LLM cevabında rota bulunamadı, varsayılan 'doc' rotası kullanıldı. "
+            "Ham cevap: %r",
+            llm_response[:120],
+        )
+        return "doc"
+
+    return match.group(1)
 
 
 ACCESS_DENIED = "Bu soru veritabanı/kaynak erişimi gerektiriyor ve rolünüzün buna yetkisi yok."
