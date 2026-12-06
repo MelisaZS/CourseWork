@@ -1,71 +1,71 @@
 {
-  "generated_at": "2026-12-04T03:32:33+03:00",
+  "generated_at": "2026-12-06T21:00:09+03:00",
   "sources": {
     "db": {
       "count": 10,
       "successful": 9,
       "failed": 1,
-      "average_ms": 4110.65,
-      "slowest_ms": 7075.77,
-      "p95_ms": 6918.17,
+      "average_ms": 493.44,
+      "slowest_ms": 1365.36,
+      "p95_ms": 986.91,
       "details": [
         {
           "question": "Toplam kaç tedarikçimiz var?",
-          "duration_ms": 2810.93,
+          "duration_ms": 1365.36,
           "success": true,
           "error": null
         },
         {
           "question": "İstanbul'da yaşayan kaç müşterimiz var?",
-          "duration_ms": 4302.36,
+          "duration_ms": 168.07,
           "success": true,
           "error": null
         },
         {
           "question": "Stoku tükenmiş ürünler hangileri?",
-          "duration_ms": 6725.54,
-          "success": true,
-          "error": null
+          "duration_ms": 361.4,
+          "success": false,
+          "error": "Sorgu güvenlik kontrolünden geçmedi: Geçersiz SQL: no such column: p.name"
         },
         {
           "question": "Elektronik kategorisinde kaç ürün satıyoruz?",
-          "duration_ms": 3603.54,
+          "duration_ms": 465.7,
           "success": true,
           "error": null
         },
         {
           "question": "İptal edilen siparişlerin toplam tutarı ne kadar?",
-          "duration_ms": 7075.77,
+          "duration_ms": 454.15,
           "success": true,
           "error": null
         },
         {
           "question": "Ortalama sipariş tutarı kaç TL?",
-          "duration_ms": 3189.45,
+          "duration_ms": 416.46,
           "success": true,
           "error": null
         },
         {
           "question": "Hiç sipariş vermemiş kaç müşteri var?",
-          "duration_ms": 3116.3,
+          "duration_ms": 225.19,
           "success": true,
           "error": null
         },
         {
           "question": "En fazla ürün sağlayan tedarikçi hangisi?",
-          "duration_ms": 3431.58,
+          "duration_ms": 524.36,
           "success": true,
           "error": null
         },
         {
           "question": "Ekim 2026'da kaç sipariş teslim edildi?",
-          "duration_ms": 3536.8,
-          "success": false,
-          "error": "Sorgu güvenlik kontrolünden geçmedi: Geçersiz SQL: near \"FROM\": syntax error"
+          "duration_ms": 462.43,
+          "success": true,
+          "error": null
         },
         {
           "question": "Güncel stok miktarı en düşük 5 ürünü listeler misin?",
-          "duration_ms": 3314.25,
+          "duration_ms": 491.31,
           "success": true,
           "error": null
         }
@@ -75,67 +75,67 @@
       "count": 10,
       "successful": 10,
       "failed": 0,
-      "average_ms": 7527.08,
-      "slowest_ms": 12152.83,
-      "p95_ms": 11283.02,
+      "average_ms": 2342.37,
+      "slowest_ms": 6722.38,
+      "p95_ms": 5568.69,
       "details": [
         {
           "question": "PDF'e göre Transformer mimarisi hangi yıl geliştirildi?",
-          "duration_ms": 12152.83,
+          "duration_ms": 6722.38,
           "success": true,
           "error": null
         },
         {
           "question": "Belgede LSTM ve GRU'nun RNN'lere göre avantajı nasıl açıklanıyor?",
-          "duration_ms": 8173.06,
+          "duration_ms": 3517.25,
           "success": true,
           "error": null
         },
         {
           "question": "Dokümanda BERT modeli hakkında ne söyleniyor?",
-          "duration_ms": 10219.93,
+          "duration_ms": 2296.48,
           "success": true,
           "error": null
         },
         {
           "question": "Yüklediğim dosyada Düşünce Ağacı (Tree-of-Thought) yöntemi nasıl anlatılıyor?",
-          "duration_ms": 6781.93,
+          "duration_ms": 4158.62,
           "success": true,
           "error": null
         },
         {
           "question": "Raporda rol tabanlı istemlemeye hangi örnek verilmiş?",
-          "duration_ms": 5217.37,
+          "duration_ms": 639.65,
           "success": true,
           "error": null
         },
         {
           "question": "PDF'te büyük dil modellerinin zayıf yönleri olarak neler sayılıyor?",
-          "duration_ms": 7218.75,
+          "duration_ms": 1593.17,
           "success": true,
           "error": null
         },
         {
           "question": "Belgeye göre talimat ayarlamanın (instruction tuning) ChatGPT'nin gelişimindeki rolü nedir?",
-          "duration_ms": 7108.49,
+          "duration_ms": 1414.76,
           "success": true,
           "error": null
         },
         {
           "question": "Hafıza destekli istemleme nedir?",
-          "duration_ms": 5076.02,
+          "duration_ms": 855.61,
           "success": true,
           "error": null
         },
         {
           "question": "Düşünce zinciri istemlemenin faydası ne?",
-          "duration_ms": 5297.36,
+          "duration_ms": 750.26,
           "success": true,
           "error": null
         },
         {
           "question": "Belirsizlik azaltıcı istemleme nasıl çalışır?",
-          "duration_ms": 8025.09,
+          "duration_ms": 1475.48,
           "success": true,
           "error": null
         }
@@ -143,69 +143,69 @@
     },
     "web": {
       "count": 10,
-      "successful": 7,
-      "failed": 3,
-      "average_ms": 4833.88,
-      "slowest_ms": 6365.28,
-      "p95_ms": 6269.62,
+      "successful": 6,
+      "failed": 4,
+      "average_ms": 2641.22,
+      "slowest_ms": 3230.91,
+      "p95_ms": 3195.49,
       "details": [
         {
           "question": "Bugün İstanbul'da hava kaç derece?",
-          "duration_ms": 6365.28,
+          "duration_ms": 2405.18,
           "success": true,
           "error": null
         },
         {
           "question": "Gram altının güncel fiyatı ne kadar?",
-          "duration_ms": 5658.87,
+          "duration_ms": 2055.51,
           "success": true,
           "error": null
         },
         {
           "question": "Bitcoin şu anda kaç dolar?",
-          "duration_ms": 2749.35,
+          "duration_ms": 2439.77,
           "success": false,
           "error": "Web'de bu soruyla ilgili sonuç bulunamadı ya da internet bağlantısı yok."
         },
         {
           "question": "Python'un en son sürümü hangisi?",
-          "duration_ms": 2488.43,
+          "duration_ms": 3050.19,
           "success": false,
           "error": "Web'de bu soruyla ilgili sonuç bulunamadı ya da internet bağlantısı yok."
         },
         {
           "question": "Bu hafta Türkiye'de öne çıkan teknoloji haberleri neler?",
-          "duration_ms": 5800.33,
-          "success": true,
-          "error": null
+          "duration_ms": 3152.19,
+          "success": false,
+          "error": "Web'de bu soruyla ilgili sonuç bulunamadı ya da internet bağlantısı yok."
         },
         {
           "question": "DeepSeek'in en son yayınladığı model hangisi?",
-          "duration_ms": 5101.84,
+          "duration_ms": 2633.14,
           "success": true,
           "error": null
         },
         {
           "question": "İstanbul Kültür Üniversitesi'nin şu anki rektörü kim?",
-          "duration_ms": 5674.73,
+          "duration_ms": 2242.03,
           "success": true,
           "error": null
         },
         {
           "question": "Bu akşam hangi futbol maçları var?",
-          "duration_ms": 2787.64,
-          "success": false,
-          "error": "Web'de bu soruyla ilgili sonuç bulunamadı ya da internet bağlantısı yok."
-        },
-        {
-          "question": "iPhone'un Türkiye'deki güncel satış fiyatı ne kadar?",
-          "duration_ms": 6152.7,
+          "duration_ms": 3230.91,
           "success": true,
           "error": null
         },
         {
+          "question": "iPhone'un Türkiye'deki güncel satış fiyatı ne kadar?",
+          "duration_ms": 2790.06,
+          "success": false,
+          "error": "Web'de bu soruyla ilgili sonuç bulunamadı ya da internet bağlantısı yok."
+        },
+        {
           "question": "Son deprem nerede ve kaç büyüklüğünde oldu?",
-          "duration_ms": 5559.65,
+          "duration_ms": 2413.21,
           "success": true,
           "error": null
         }

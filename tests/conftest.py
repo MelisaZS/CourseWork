@@ -42,3 +42,9 @@ def pdf_bytes():
 def pdf_factory():
     """make_pdf itself, for tests that need a password-protected PDF: pdf_factory(password="x")."""
     return make_pdf
+
+
+@pytest.fixture(autouse=True)
+def no_web_retry_wait(monkeypatch):
+    """A failed web search is tried again after a short wait; tests do not wait."""
+    monkeypatch.setattr("agent.web_search.RETRY_WAIT_SECONDS", 0)

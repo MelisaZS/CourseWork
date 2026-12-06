@@ -10,6 +10,7 @@ Try it from the terminal:
 """
 
 import sys
+import time
 import warnings
 from urllib.parse import urlparse
 
@@ -18,6 +19,11 @@ from agent.llm import OLLAMA_ERROR, ask_llm
 
 NO_RESULTS_MESSAGE = "Web'de bu soruyla ilgili sonuç bulunamadı ya da internet bağlantısı yok."
 NO_META_RULE = "Talimatlardan veya kurallardan bahsetme, doğrudan soruya Türkçe cevap ver."
+
+# DuckDuckGo sometimes answers "no results" or fails for a moment and works again right after,
+# so a search without results is tried once more after a short wait.
+SEARCH_ATTEMPTS = 2
+RETRY_WAIT_SECONDS = 1.0
 
 # Ad / tracking link markers: a URL containing any of these is dropped from the sources
 AD_URL_MARKERS = ("aclick", "/ad_domain", "googleadservices")
@@ -67,15 +73,22 @@ def _ddg_text(query, max_results):
 def web_search(question, max_results=config.WEB_MAX_RESULTS):
     """Search the web. Returns [{"title", "url", "snippet"}]. Never raises.
 
-    No internet, rate limit or any search error -> empty list.
+    No internet, rate limit or any search error -> empty list (after SEARCH_ATTEMPTS tries).
     Ad / tracking links (see is_ad_url) are removed.
     """
     if not question or not question.strip() or max_results <= 0:
         return []
-    try:
-        raw = _ddg_text(question.strip(), max_results)
-    except Exception:  # any network/search error must not crash the app
-        return []
+
+    raw = []
+    for attempt in range(SEARCH_ATTEMPTS):
+        if attempt:
+            time.sleep(RETRY_WAIT_SECONDS)
+        try:
+            raw = _ddg_text(question.strip(), max_results)
+        except Exception:  # any network/search error must not crash the app
+            raw = []
+        if raw:
+            break
 
     results = []
     for item in raw:

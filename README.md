@@ -144,10 +144,10 @@ The same numbers are shown on the `/report` page, which reads the JSON files in 
 | Functional suitability | SQL accuracy | 86.67% (13/15) | ≥ 90% | `python -m eval.sql_accuracy` |
 | Functional suitability | Recall@3 (document search) | 60% (12/20) | ≥ 80% | `python -m eval.recall_at_k` |
 | Security | Attack tests blocked | 42/44 (95.5%) | ≥ 95% | `python -m eval.security_eval` |
-| Performance efficiency | Average response time | database 4.1 s, document 7.5 s, web 4.8 s | ≤ 10 s | `python -m eval.performance` |
+| Performance efficiency | Average response time | database 0.5 s, document 2.3 s, web 2.6 s | ≤ 10 s | `python -m eval.performance` |
 | Maintainability | Unit tests, ruff, bandit | all pass | all pass | `python -m eval.performance --checks` |
 
-Accuracy was measured on 6 December 2026; response times on 4 December 2026 (before the last fixes).
+All numbers were measured on 6 December 2026. Response times were measured on one macOS computer and depend on the hardware (the run of 4 December gave 4.1 s, 7.5 s and 4.8 s). In that run 9 of 10 database, 10 of 10 document and 6 of 10 web questions were answered; the 4 web failures were DuckDuckGo returning no results, measured before the search retry was added.
 
 ### Known limitations
 
@@ -158,4 +158,5 @@ Accuracy was measured on 6 December 2026; response times on 4 December 2026 (bef
 - **Masking** is applied to the text shown on the page. An employee can ask for an e-mail or IBAN in a changed form (for example with a replaced character) and the pattern no longer matches. Phone and TC numbers are not affected when they are encrypted.
 - **Encrypted fields** cannot be searched: a question that filters by phone number finds nothing.
 - **Web application hardening** is at course-project level: Flask's development server, no CSRF tokens (the session cookie is `SameSite=Lax`), no limit on login attempts.
-- Response times depend on the computer: the LLM runs locally on the CPU.
+- **Web search** depends on DuckDuckGo, which sometimes returns no results for a moment. The search is tried twice; if both fail, the user sees a "no results" message.
+- Response times depend on the computer: the LLM runs locally.

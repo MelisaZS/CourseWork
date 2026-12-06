@@ -133,3 +133,66 @@ def test_prompt_has_no_meta_rule_and_length_limit():
     assert "en fazla 5 cümle" in prompt
     assert "Türkçe" in prompt
     assert prompt.rstrip().endswith("Soru: Bugün dolar kaç TL?")
+
+
+# --- retry: DuckDuckGo sometimes fails once and works on the next try
+
+def test_web_search_tries_again_after_a_failed_search(monkeypatch):
+    calls = []
+
+    def flaky(query, max_results):
+        calls.append(query)
+        if len(calls) == 1:
+            raise RuntimeError("No results found.")
+        return FAKE_RAW
+
+    monkeypatch.setattr(web, "_ddg_text", flaky)
+
+    results = web.web_search("Bugün dolar kaç TL?")
+
+    assert len(calls) == 2
+    assert results and results[0]["url"] == FAKE_RAW[0]["href"]
+
+
+def test_web_search_tries_again_after_an_empty_answer(monkeypatch):
+    answers = [[], FAKE_RAW]
+    monkeypatch.setattr(web, "_ddg_text", lambda query, max_results: answers.pop(0))
+
+    assert web.web_search("Bugün dolar kaç TL?")
+    assert answers == []
+
+
+def test_web_search_stops_after_the_last_attempt(monkeypatch):
+    calls = []
+
+    def broken(query, max_results):
+        calls.append(query)
+        raise RuntimeError("no internet")
+
+    monkeypatch.setattr(web, "_ddg_text", broken)
+
+    assert web.web_search("Bugün dolar kaç TL?") == []
+    assert len(calls) == web.SEARCH_ATTEMPTS
+
+
+def test_web_search_does_not_repeat_a_successful_search(monkeypatch):
+    calls = []
+
+    def working(query, max_results):
+        calls.append(query)
+        return FAKE_RAW
+
+    monkeypatch.setattr(web, "_ddg_text", working)
+
+    assert web.web_search("Bugün dolar kaç TL?")
+    assert len(calls) == 1
+
+
+def test_web_search_waits_between_attempts(monkeypatch):
+    waits = []
+    monkeypatch.setattr(web, "RETRY_WAIT_SECONDS", 1.0)
+    monkeypatch.setattr(web.time, "sleep", waits.append)
+    monkeypatch.setattr(web, "_ddg_text", lambda query, max_results: [])
+
+    assert web.web_search("Bugün dolar kaç TL?") == []
+    assert waits == [1.0] * (web.SEARCH_ATTEMPTS - 1)
